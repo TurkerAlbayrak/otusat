@@ -1,0 +1,7 @@
+using sysbus
+mach create "obc"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+sysbus.timer2 Frequency 84000000
+sysbus LoadELF @C:/otusat/otusatfirstweek/Debug/otusatfirstweek.elf
+showAnalyzer sysbus.usart2
+machine StartGdbServer 3333 true
